@@ -17,7 +17,7 @@ decisiones tuyas o de cuentas externas.
 - `RESEND_FROM` está puesta en Vercel; el dominio sigue sin verificar en
   Resend, así que el aviso por email puede caer en spam.
 - **Ticket mínimo unificado en 1.000 €.** Sale de la constante `TICKET_MINIMO`
-  de `src/config/site.ts`, que leen las cuatro verticales, la portada, la
+  de `src/config/site.ts`, que leen las cinco verticales, la portada, la
   landing de campaña y los `fit` de `VERTICALS`. Dos sitios llevan la cifra a
   mano y hay que repasarlos al cambiarla: `public/agent.txt`, que es texto
   plano, y los tramos de `TICKET_OPCIONES`, que son rangos con dos extremos.
@@ -31,12 +31,12 @@ Nota sobre M5.5: no había librerías de skills disponibles en el entorno, así 
 la pasada de SEO, UX y copy se hizo con criterio propio. Los 14 H1 se verificaron
 idénticos antes y después.
 
-## Bloqueantes antes de publicar
+## Bloqueantes antes de publicar — todos resueltos
 
 | Qué | Dónde se toca | Nota |
 |---|---|---|
-| Activación de `cerralabs.es` | Banahosting | Comprado, en estado «Pendiente». El DNS de Banahosting solo se edita por ticket y propaga en 12-24 h. |
-| Cambiar `SITE_URL` | `src/config/site.ts` y `astro.config.mjs` | Las dos líneas ya están escritas y comentadas: basta con intercambiarlas. También `public/robots.txt`. |
+| ~~Activación de `cerralabs.es`~~ | Hecho | Dominio activo y sirviendo la web desde Vercel. |
+| ~~Cambiar `SITE_URL`~~ | Hecho | `SITE_URL` en `src/config/site.ts` y `SITE` en `astro.config.mjs` son `https://cerralabs.es` (son dos constantes y deben coincidir), y `public/robots.txt` apunta al sitemap del dominio. |
 | ~~Crear el buzón del dominio~~ | Hecho | `jesusarteaga@cerralabs.es`, activo y enlazado como `mailto:` en toda la web. |
 
 ## Abierto con la página ya publicada
@@ -78,7 +78,7 @@ idénticos antes y después.
 - **Rotar el token del bot.** El token de Telegram se compartió en el chat de
   trabajo. No es urgente, pero si quieres rotarlo: `/revoke` en BotFather y me
   pasas el nuevo.
-- **Verificar dominio en Resend** tras el cutover de `cerralabs.es`, y cambiar
+- **Verificar dominio en Resend**, ya posible con el cutover hecho, y cambiar
   `RESEND_FROM` a `Cerra Labs <avisos@cerralabs.es>`. Hasta entonces el aviso
   por email puede caer en spam.
 - **Tarjeta social.** `public/og-cerra-labs.png` se regenera con `npm run og`
@@ -87,16 +87,16 @@ idénticos antes y después.
 
 ## Fases siguientes del manual
 
-1. **M6** — Search Console por prefijo de URL sobre `cerralabs.vercel.app`.
-   Enviar sitemap e indexar la Home y las cuatro páginas de vertical.
-   GA4 se puede crear ya, aunque sin dominio propio la propiedad quedará
-   atada a un subdominio de Vercel y habrá que rehacerla en el cutover.
-2. **M4.5** — cutover de `cerralabs.es`. Orden innegociable: `vercel domains
-   add cerralabs.es` y `vercel domains inspect` **antes** de escribir el ticket
-   DNS a Banahosting, porque Vercel emite valores propios de cada proyecto que
-   pueden no coincidir con los genéricos de su documentación. Después: cambiar
-   `SITE_URL`, `astro.config.mjs` y `robots.txt`, desplegar, y comprobar que el
-   canonical resuelve antes de tocar Search Console.
+1. **M6** — Search Console, **casi cerrada**. Propiedad dada de alta sobre
+   `cerralabs.es`, sitemap enviado e indexación pedida para las cinco páginas
+   de sector: `/agencias`, `/saas`, `/infoproductores`, `/abogados` y
+   `/clinicas`. Queda:
+   - Revisar el informe de páginas de Search Console cuando tenga datos.
+   - **GA4**, pendiente. Ya con dominio propio, la propiedad se crea
+     directamente sobre `cerralabs.es`.
+2. ~~**M4.5** — cutover de `cerralabs.es`.~~ **Hecha.** Dominio activo,
+   `SITE_URL`, `astro.config.mjs` y `robots.txt` apuntando a `cerralabs.es`, y
+   canonical resolviendo en el dominio propio.
 3. **RD5** — dashboard.
 4. **RD6** — ~~crear la LinkedIn Company Page~~ **hecha**:
    <https://www.linkedin.com/company/cerra-labs/>, ya en `BRAND.sameAs` y en el

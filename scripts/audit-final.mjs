@@ -134,9 +134,17 @@ const docs = pages.map((f) => ({ f, r: route(f), h: read(f) }));
         continue;
       }
       const types = g.map((n) => n['@type']);
-      for (const need of ['Organization', 'ProfessionalService', 'WebSite'])
+      // `Service`, no `ProfessionalService`: ese tipo es subtipo de
+      // LocalBusiness (prohibido más abajo) y no admite `serviceType` ni
+      // `availableChannel`, que es lo que avisaba el validador de schema.org.
+      for (const need of ['Organization', 'Service', 'WebSite'])
         if (!types.includes(need)) F(P, `${r}: falta ${need}`);
-      if (types.includes('LocalBusiness'))
+      // El servicio del sitio tiene que colgar de la organización.
+      const svc = g.find((n) => n['@id'] === `${SITE}/#service`);
+      if (!svc) F(P, `${r}: falta el nodo ${SITE}/#service`);
+      else if (svc.provider?.['@id'] !== `${SITE}/#organization`)
+        F(P, `${r}: #service sin provider -> #organization`);
+      if (types.includes('LocalBusiness') || types.includes('ProfessionalService'))
         F(P, `${r}: LocalBusiness presente — prohibido en Modalidad D`);
       // Todos los @id deben resolver dentro del grafo
       const ids = new Set(g.map((n) => n['@id']).filter(Boolean));

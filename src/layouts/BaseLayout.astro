@@ -50,12 +50,16 @@ const graph = [
     worksFor: { '@id': `${SITE_URL}/#organization` },
     sameAs: FUNDADOR.perfiles.map((p) => p.url),
   },
+  // El nodo del servicio es `Service`, no `ProfessionalService`: `serviceType`
+  // y `availableChannel` son propiedades de Service, y ProfessionalService
+  // (subtipo de LocalBusiness) no las admite. La relación con la empresa va
+  // por `provider`, igual que en las páginas de vertical.
   {
-    '@type': 'ProfessionalService',
+    '@type': 'Service',
     '@id': `${SITE_URL}/#service`,
-    name: BRAND.name,
-    url: SITE_URL,
-    parentOrganization: { '@id': `${SITE_URL}/#organization` },
+    name: 'Closing de ventas B2B externalizado',
+    url: `${SITE_URL}/servicio`,
+    provider: { '@id': `${SITE_URL}/#organization` },
     description:
       'Servicio externalizado de cierre de ventas B2B para agencias, SaaS, infoproductores, despachos de abogados y clínicas privadas con procesos de venta consultiva.',
     serviceType: 'Closing de ventas B2B',
