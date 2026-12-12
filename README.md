@@ -33,8 +33,9 @@ código de salida distinto de cero si hay errores bloqueantes.
   opciones del formulario y verticales. El cutover de dominio se resuelve aquí.
 - `src/layouts/BaseLayout.astro` — metadatos, Open Graph y JSON-LD (`@graph`
   unificado por `@id`).
-- `src/components/VerticalPage.astro` — plantilla de las cuatro páginas de
-  vertical.
+- `src/components/VerticalPage.astro` — plantilla de las cinco páginas de
+  vertical: `/agencias`, `/saas`, `/infoproductores`, `/abogados` y
+  `/clinicas`.
 - `src/pages/api/contact.ts` — única ruta que se ejecuta en servidor. Recibe el
   formulario y avisa por Telegram y por email en paralelo.
 - `src/content/blog/` — artículos en Markdown.
