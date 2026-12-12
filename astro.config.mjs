@@ -8,9 +8,11 @@ const SITE = 'https://cerralabs.es';
 export default defineConfig({
   site: SITE,
 
-  // Las 17 páginas públicas se siguen generando como HTML estático. El
-  // adaptador existe para las rutas que necesitan servidor: el formulario de
-  // contacto y el panel de /admin, que son las únicas con `prerender = false`.
+  // Las páginas públicas (19 hoy) se siguen generando como HTML estático. El
+  // adaptador existe para las rutas con `prerender = false`: los endpoints de
+  // src/pages/api (formularios de contacto, landing y candidaturas, Better
+  // Auth y los formularios del panel), el panel de /admin con su login y la
+  // landing de campaña /cerrar-mas-ventas.
   output: 'static',
   adapter: vercel(),
 
