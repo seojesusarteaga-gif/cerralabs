@@ -2,7 +2,10 @@
 
 Estado: **desplegada en producción** — https://cerralabs.es
 
-Última verificación en producción: 3 de noviembre de 2026, commit `403ab05`.
+Última verificación en producción: 12 de diciembre de 2026, commit `5de53a5`.
+Comprobado con curl sin caché: las 15 URLs del sitemap, las páginas `noindex`
+y la landing de campaña dan 200, y el JSON-LD de `/` y `/abogados` es válido,
+con `#service` como `Service` y sin `ProfessionalService` ni `LocalBusiness`.
 
 Completadas las fases RD1, M5.5, M5.6, M5.7 y M4. Auditorías en verde y crawl de
 Screaming Frog contra producción sin errores; ese crawl es anterior al cutover
