@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { SITE_URL, VERTICALS } from '../../config/site';
+import { FUNDADOR, SITE_URL, VERTICALS } from '../../config/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -45,7 +45,9 @@ const schema = [
     datePublished: post.data.date.toISOString(),
     dateModified: post.data.date.toISOString(),
     inLanguage: 'es-ES',
-    author: { '@id': `${SITE_URL}/#organization` },
+    // El autor es el fundador: el nodo Person `/#fundador` del grafo común
+    // (BaseLayout), que ya lleva su LinkedIn en `sameAs`.
+    author: { '@id': `${SITE_URL}/#fundador`, name: FUNDADOR.nombre },
     publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
   },
@@ -63,6 +65,10 @@ const schema = [
   <article class="section post">
     <div class="wrap wrap-narrow">
       <p class="meta muted">
+        <span>
+          Por <a href="/sobre-nosotros" rel="author">{FUNDADOR.nombre}</a>{`, ${FUNDADOR.cargo.charAt(0).toLowerCase()}${FUNDADOR.cargo.slice(1)}`}
+        </span>
+        <span aria-hidden="true">·</span>
         <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time>
         <span aria-hidden="true">·</span>
         <span>{post.data.readingTime} de lectura</span>

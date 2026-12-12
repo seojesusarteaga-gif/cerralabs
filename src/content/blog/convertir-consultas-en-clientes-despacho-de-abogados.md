@@ -90,5 +90,3 @@ Al calcularlo hay que tener en cuenta el desfase: una propuesta enviada a final 
 El registro también responde a la pregunta del tiempo del socio: cuántas horas de primera visita acabaron en asuntos que se perdieron por un motivo del cliente. Para decidir si ese tiempo os parece aceptable no hace falta compararse con nadie; basta con verlo escrito.
 
 Un ejemplo ilustrativo: un despacho revisa su registro y ve que la mayoría de las pérdidas están en la fase de propuesta enviada, con el motivo «no localizable», y que casi ninguna de esas propuestas tenía una próxima acción asignada. Lo que tiene que cambiar ahí no es la visita ni los honorarios, sino quién llama y cuándo.
-
-Si al medirlo el problema está en ese seguimiento y en el despacho nadie tiene tiempo para hacerlo, es el trabajo que hacemos en Cerra Labs para [despachos de abogados](/abogados): el seguimiento comercial de cada propuesta hasta la firma, sin entrar nunca en el asunto jurídico.
