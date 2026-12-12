@@ -36,8 +36,17 @@ código de salida distinto de cero si hay errores bloqueantes.
 - `src/components/VerticalPage.astro` — plantilla de las cinco páginas de
   vertical: `/agencias`, `/saas`, `/infoproductores`, `/abogados` y
   `/clinicas`.
-- `src/pages/api/contact.ts` — única ruta que se ejecuta en servidor. Recibe el
-  formulario y avisa por Telegram y por email en paralelo.
+- Rutas que se ejecutan en servidor (`prerender = false`); el resto del sitio
+  es HTML estático:
+  - `src/pages/api/contact.ts` — formulario de /contacto. Avisa por Telegram y
+    por email en paralelo.
+  - `src/pages/api/landing.ts` — formulario de la landing de campaña.
+  - `src/pages/api/candidatura.ts` — candidaturas de /unete-como-closer.
+  - `src/pages/api/auth/[...all].ts` — Better Auth (login, logout y sesión).
+  - `src/pages/api/admin/` — `entrar.ts`, `salir.ts` y `lead.ts`, los
+    formularios del panel.
+  - `src/pages/admin/` — el panel privado y su login.
+  - `src/pages/cerrar-mas-ventas.astro` — la landing de campaña.
 - `src/content/blog/` — artículos en Markdown.
 - `public/agent.txt` — descripción del negocio para agentes de IA.
 
