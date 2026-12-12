@@ -1,18 +1,18 @@
 ---
 title: 'Cómo convertir consultas en clientes en un despacho de abogados'
-metaTitle: 'Convertir consultas en clientes en un despacho'
+metaTitle: 'Abogados: cómo convertir consultas en clientes'
 description: 'Dónde se pierde un encargo entre la primera visita y la hoja de encargo firmada, qué anotar en cada fase y cómo medirlo sin depender de la memoria.'
 date: 2026-12-12
 readingTime: '7 min'
 ---
 
-En muchos despachos, la pregunta «¿cuántas consultas acaban en encargo?» se responde de memoria. El socio recuerda los asuntos que entraron y, con menos precisión, los que no. Lo que casi nunca se sabe es en qué punto exacto se perdió cada uno: en la primera visita, al recibir la propuesta de honorarios o en las semanas en que la hoja de encargo esperaba firma.
+Es frecuente que en un despacho la pregunta «¿cuántas consultas acaban en encargo?» se responda de memoria. El socio recuerda los asuntos que entraron y, con menos precisión, los que no. Lo que casi nunca se sabe es en qué punto exacto se perdió cada uno: en la primera visita, al recibir la propuesta de honorarios o en las semanas en que la hoja de encargo esperaba firma.
 
 Este artículo no trata de cómo conseguir más consultas. Trata de lo que pasa con las que ya llegan: cómo dividir el recorrido en fases, qué anotar en cada una y cómo leer el resultado. Todo se puede hacer con la herramienta que ya uséis para gestionar los asuntos o, si no hay otra, con una hoja de cálculo.
 
 ## Dónde se pierde un encargo que ya estaba dentro
 
-Un encargo que se pierde después de una consulta no suele tener un único motivo, pero casi siempre se pierde en uno de dos momentos. Conviene distinguirlos porque se corrigen de forma distinta.
+Un encargo que se pierde después de una consulta no suele tener un único motivo, pero a menudo se pierde en uno de dos momentos. Conviene comprobar en cuál, porque se corrigen de forma distinta.
 
 ### La consulta que no llega a propuesta
 
@@ -22,9 +22,9 @@ El primer caso es un descarte; el segundo, una pérdida. Si no se anota cuál de
 
 ### La propuesta que no llega a firma
 
-El despacho prepara la propuesta de honorarios, la envía y espera. El cliente no contesta, o contesta que lo está pensando. Pasan los días, el abogado está con otros asuntos y nadie tiene asignado volver a llamar. Cuando alguien se acuerda, el cliente ya ha elegido otro despacho o ha decidido no hacer nada.
+El despacho prepara la propuesta de honorarios, la envía y espera. El cliente no contesta, o contesta que lo está pensando. Pasan los días, el abogado está con otros asuntos y nadie tiene asignado volver a llamar. Cuando alguien se acuerda, puede que el cliente ya haya elegido otro despacho o decidido no hacer nada.
 
-Este segundo punto es el más caro, porque el despacho ya ha invertido el tiempo de la visita y el de preparar la propuesta. Y suele ser el más fácil de corregir, porque lo que falla no es el criterio jurídico ni el precio, sino que el seguimiento no tiene dueño ni fecha.
+Este segundo punto es el más caro, porque el despacho ya ha invertido el tiempo de la visita y el de preparar la propuesta. Y a menudo es el más fácil de corregir: antes de revisar el precio o el planteamiento de la propuesta, conviene comprobar si el seguimiento tenía dueño y fecha.
 
 ## Las fases que conviene separar
 
@@ -63,12 +63,12 @@ En esa lista, «fuera de nuestra especialidad» y «asunto no viable» son desca
 
 ## Quién se ocupa de cada paso en el despacho
 
-En muchos despachos el mismo socio atiende la consulta, prepara la propuesta y, en teoría, hace el seguimiento. En la práctica el seguimiento es lo primero que se queda sin hacer, porque compite con trabajo facturable y no tiene un plazo que alguien vaya a reclamar.
+En muchos despachos el mismo socio atiende la consulta, prepara la propuesta y, en teoría, hace el seguimiento. Es frecuente que el seguimiento sea lo primero que se queda sin hacer, porque compite con trabajo facturable y no tiene un plazo que alguien vaya a reclamar.
 
 Un reparto que funciona:
 
 - **La primera visita y la propuesta, el abogado.** Son las partes que exigen criterio jurídico: valorar el asunto y fijar los honorarios.
-- **El seguimiento de la propuesta hasta la firma, una persona con ese cometido asignado**, del despacho o externa. Su trabajo es comercial: resolver dudas sobre la propuesta (importe, forma de pago, plazos, qué incluye el encargo), recordar lo que falta para firmar y saber en qué punto está la decisión. Si la duda es jurídica, la devuelve al abogado y no la responde.
+- **El seguimiento de la propuesta hasta la firma, una persona con ese cometido asignado**, del despacho o [externa, como un closer especializado en despachos](/abogados). Su trabajo es comercial: resolver dudas sobre la propuesta (importe, forma de pago, plazos, qué incluye el encargo), recordar lo que falta para firmar y saber en qué punto está la decisión. Si la duda es jurídica, la devuelve al abogado y no la responde.
 - **El registro, quien hace cada paso y en el momento en que lo hace.** Si se deja para el final de la semana, se rellena de memoria y vuelve el problema del principio.
 
 Para hacer el seguimiento, esa persona necesita poco: el nombre y el contacto, el tipo de asunto, la propuesta enviada y las dudas o condiciones que el cliente planteó en la visita. No necesita conocer el fondo del caso.
