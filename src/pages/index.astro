@@ -7,6 +7,8 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FunnelDiagram from '../components/FunnelDiagram.astro';
 import ProcessDiagram from '../components/ProcessDiagram.astro';
+import JourneyDiagram from '../components/JourneyDiagram.astro';
+import ModelComparison from '../components/ModelComparison.astro';
 import VerticalIcon from '../components/VerticalIcon.astro';
 import { getCollection } from 'astro:content';
 import { TICKET_MINIMO, VERTICALS, SITE_URL } from '../config/site';
@@ -182,6 +184,9 @@ const schema = [
         </p>
       </aside>
     </div>
+    <div class="wrap">
+      <JourneyDiagram />
+    </div>
   </section>
 
   <section class="section-tight ai-block">
@@ -238,6 +243,7 @@ const schema = [
           de salida.
         </p>
       </div>
+      <ModelComparison />
     </div>
   </section>
 

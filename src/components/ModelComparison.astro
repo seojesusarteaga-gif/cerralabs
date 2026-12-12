@@ -1,0 +1,160 @@
+---
+/**
+ * Comercial en plantilla frente a Cerra Labs, en dos columnas de texto real.
+ *
+ * Vive dentro de la sección oscura del modelo económico, así que los colores
+ * son los de esa sección: gris #8f97a5 para la columna de referencia y el verde
+ * #6ee7b7 del titular para la nuestra. Sin tachados, sin cruces y sin
+ * «mejor/peor»: describe los dos modelos y no juzga el otro. Lo que dice cada
+ * columna sale de la propia web (el artículo sobre comercial en plantilla y el
+ * modelo de cobro de la home).
+ *
+ * Los iconos son decorativos: el titular de cada columna ya dice qué es.
+ */
+const columnas = [
+  {
+    clase: 'plantilla',
+    titulo: 'Comercial en plantilla',
+    puntos: ['Sueldo fijo cada mes', 'Se paga aunque no haya ventas'],
+  },
+  {
+    clase: 'cerra',
+    titulo: 'Cerra Labs',
+    // Espacio duro entre la cifra y el símbolo para que no se separen.
+    puntos: ['0 € de entrada', 'Sin fijo mensual', 'Un porcentaje sobre lo cobrado'],
+  },
+];
+---
+
+<div class="comparativa">
+  {
+    columnas.map((c) => (
+      <div class={`columna ${c.clase}`}>
+        <svg
+          class="icono"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {c.clase === 'plantilla' ? (
+            <>
+              {/* Calendario: el pago que llega cada mes. */}
+              <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+              <path d="M3.5 9.5h17M8 3v4M16 3v4" />
+              <path d="M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" opacity="0.6" />
+            </>
+          ) : (
+            <>
+              {/* Porcentaje: la comisión sobre lo cobrado. */}
+              <path d="M18.5 5.5l-13 13" />
+              <circle cx="7.5" cy="7.5" r="2.5" />
+              <circle cx="16.5" cy="16.5" r="2.5" />
+            </>
+          )}
+        </svg>
+        <h3>{c.titulo}</h3>
+        <ul>
+          {c.puntos.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .comparativa {
+    display: grid;
+    gap: 1rem;
+    max-width: 62rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 640px) {
+    .comparativa {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .columna {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem 1.25rem;
+  }
+
+  .columna.cerra {
+    border-color: #6ee7b7;
+  }
+
+  .icono {
+    width: 26px;
+    height: 26px;
+    display: block;
+    margin-bottom: 0.85rem;
+  }
+
+  .plantilla .icono {
+    color: #8f97a5;
+  }
+
+  .cerra .icono {
+    color: #6ee7b7;
+  }
+
+  .columna h3 {
+    font-size: var(--step-1);
+    margin-bottom: 0.75rem;
+  }
+
+  .plantilla h3 {
+    color: #d3d7de;
+  }
+
+  .cerra h3 {
+    color: #fff;
+  }
+
+  .columna ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .columna li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .columna li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 0.45rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .plantilla li {
+    color: #8f97a5;
+  }
+
+  .cerra li {
+    color: #d3d7de;
+  }
+
+  .cerra li::before {
+    background: #6ee7b7;
+  }
+</style>

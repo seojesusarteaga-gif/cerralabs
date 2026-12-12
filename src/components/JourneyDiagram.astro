@@ -1,0 +1,140 @@
+---
+/**
+ * Recorrido de un lead hasta la venta cobrada, en iconos y sin texto.
+ *
+ * Cinco pasos: el lead entra, se cualifica, hay llamada, se firma la propuesta
+ * y se cobra. Mismo lenguaje que ProcessDiagram (cajas con borde fino, la
+ * última destacada, flechas con el mismo marcador) e iconos de trazo 1.4 sobre
+ * rejilla de 24, como VerticalIcon.
+ *
+ * Decorativo: el texto del hero ya cuenta el recorrido, así que va con
+ * aria-hidden. Se oculta por debajo de 768 px: en móvil quedaría debajo de la
+ * caja «Cómo funciona» y solo añadiría scroll sin información nueva.
+ */
+const CAJA = 84;
+const HUECO = 72;
+const PASOS = 5;
+const ANCHO = PASOS * CAJA + (PASOS - 1) * HUECO;
+const ICONO = 32;
+const OFFSET = (CAJA - ICONO) / 2;
+const ESCALA = ICONO / 24;
+---
+
+<svg
+  class="recorrido"
+  viewBox={`0 0 ${ANCHO} ${CAJA + 4}`}
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker
+      id="recorrido-flecha"
+      viewBox="0 0 8 8"
+      refX="7"
+      refY="4"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 1 L7 4 L0 7" fill="none" stroke="var(--muted)" stroke-width="1.2" />
+    </marker>
+  </defs>
+
+  {
+    Array.from({ length: PASOS }, (_, i) => {
+      const x = i * (CAJA + HUECO);
+      const ultima = i === PASOS - 1;
+      return (
+        <>
+          <rect
+            x={x + 0.5}
+            y="2.5"
+            width={CAJA - 1}
+            height={CAJA - 1}
+            rx="11"
+            fill={ultima ? 'var(--accent)' : 'var(--paper)'}
+            stroke={ultima ? 'var(--accent)' : 'var(--line)'}
+          />
+          {!ultima && (
+            <line
+              x1={x + CAJA + 14}
+              y1={CAJA / 2 + 2}
+              x2={x + CAJA + HUECO - 14}
+              y2={CAJA / 2 + 2}
+              stroke="var(--muted)"
+              stroke-width="1.2"
+              stroke-dasharray={i === 0 ? '3 4' : undefined}
+              marker-end="url(#recorrido-flecha)"
+            />
+          )}
+        </>
+      );
+    })
+  }
+
+  <g
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="1.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {/* 1. El lead entra: bandeja con la flecha de entrada. */}
+    <g transform={`translate(${OFFSET} ${OFFSET + 2}) scale(${ESCALA})`}>
+      <path d="M3 13.5h4.5l1.5 2.5h6l1.5-2.5H21" />
+      <path d="M5.5 7.5 3 13.5v5A1.5 1.5 0 0 0 4.5 20h15a1.5 1.5 0 0 0 1.5-1.5v-5l-2.5-6" />
+      <path d="M12 3v7.5M9 7.8l3 2.7 3-2.7" />
+    </g>
+
+    {/* 2. Cualificación: filtro. */}
+    <g transform={`translate(${CAJA + HUECO + OFFSET} ${OFFSET + 2}) scale(${ESCALA})`}>
+      <path d="M3.5 4.5h17l-6.5 8V19l-4 1.5v-8z" />
+      <path d="M7 8h10" opacity="0.45" />
+    </g>
+
+    {/* 3. Llamada: auricular. */}
+    <g transform={`translate(${2 * (CAJA + HUECO) + OFFSET} ${OFFSET + 2}) scale(${ESCALA})`}>
+      <path d="M8.2 3.5 5.6 4.2a1.6 1.6 0 0 0-1.1 1.8c1.1 7 6.5 12.4 13.5 13.5a1.6 1.6 0 0 0 1.8-1.1l.7-2.6a1.2 1.2 0 0 0-.7-1.4l-3-1.3a1.2 1.2 0 0 0-1.4.3l-1.2 1.4a11 11 0 0 1-4.8-4.8l1.4-1.2a1.2 1.2 0 0 0 .3-1.4l-1.3-3a1.2 1.2 0 0 0-1.4-.7z" />
+      <path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5" opacity="0.45" />
+    </g>
+
+    {/* 4. Propuesta firmada: documento con la firma. */}
+    <g transform={`translate(${3 * (CAJA + HUECO) + OFFSET} ${OFFSET + 2}) scale(${ESCALA})`}>
+      <path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8z" />
+      <path d="M14 2.5V8h5.5" opacity="0.45" />
+      <path d="M8 11.5h7M8 14.5h4.5" opacity="0.45" />
+      <path d="M8.5 18.5c1.2-1.6 2.2-1.6 2.8 0 .5 1.3 1.4 1.3 2.2-.4" />
+    </g>
+  </g>
+
+  {/* 5. Cobrado: moneda con el símbolo del euro, en blanco sobre el acento. */}
+  <g
+    transform={`translate(${4 * (CAJA + HUECO) + OFFSET} ${OFFSET + 2}) scale(${ESCALA})`}
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="1.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <path d="M15.2 8.4a4.4 4.4 0 1 0 0 7.2" />
+    <path d="M7.5 11h5.5M7.5 13.3h5.5" />
+  </g>
+</svg>
+
+<style>
+  .recorrido {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .recorrido {
+      display: block;
+      width: 100%;
+      max-width: 46rem;
+      height: auto;
+      margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+    }
+  }
+</style>
