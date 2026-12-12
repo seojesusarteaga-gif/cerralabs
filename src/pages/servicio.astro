@@ -92,6 +92,33 @@ const schema = [
     })),
   },
 ];
+// Comparativa con un outsourcing comercial completo: solo datos que ya constan
+// en la web para Cerra Labs y descripciones neutras del otro modelo.
+const comparativa = [
+  {
+    fila: 'Qué cubre',
+    cerra:
+      'El cierre: llamadas de descubrimiento, seguimiento de propuestas y reactivación de oportunidades paradas.',
+    completo: 'La prospección y la captación de leads, además de la venta.',
+  },
+  {
+    fila: 'De dónde salen los leads',
+    cerra: 'De tu empresa: trabajamos solo sobre los leads cualificados que ya generas.',
+    completo: 'Los consigue el propio proveedor.',
+  },
+  {
+    fila: 'Cómo se paga',
+    cerra:
+      'Sin cuota de entrada ni fijo mensual. Un porcentaje del importe cobrado de las ventas que cerramos.',
+    completo: 'Según el proveedor: cuota mensual, cuota más variable o comisión.',
+  },
+  {
+    fila: 'Dónde se trabaja',
+    cerra: 'En tu CRM, con tus etapas y tus campos.',
+    completo: 'Según lo que acuerdes con el proveedor.',
+  },
+];
+
 const crumbs = [{ label: 'Cómo trabajamos', href: '/servicio' }];
 ---
 
@@ -182,6 +209,41 @@ const crumbs = [{ label: 'Cómo trabajamos', href: '/servicio' }];
   </section>
 
   <section class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Comparativa</p>
+      <h2 id="comparativa-titulo">Qué incluye Cerra Labs y qué no</h2>
+      <p class="lede comp-lede">
+        Frente a un outsourcing comercial completo, que además se encarga de
+        conseguir los leads.
+      </p>
+      <table class="comp" role="table" aria-labelledby="comparativa-titulo">
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell"></td>
+            <th scope="col" role="columnheader" class="comp-cerra">Cerra Labs</th>
+            <th scope="col" role="columnheader">Outsourcing comercial completo</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {
+            comparativa.map((c) => (
+              <tr role="row">
+                <th scope="row" role="rowheader">{c.fila}</th>
+                <td role="cell" data-col="Cerra Labs" class="comp-cerra">{c.cerra}</td>
+                <td role="cell" data-col="Outsourcing comercial completo">{c.completo}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="comp-nota">
+        Si lo que te falta es volumen de leads, un outsourcing completo encaja
+        mejor que nosotros.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <p class="eyebrow">Verticales</p>
       <h2>Cómo cambia esto según tu sector</h2>
@@ -279,6 +341,119 @@ const crumbs = [{ label: 'Cómo trabajamos', href: '/servicio' }];
 
   .scope h3 {
     font-size: var(--step-1);
+  }
+
+  .comp-lede {
+    max-width: 62ch;
+  }
+
+  .comp {
+    width: 100%;
+    margin-top: 2.25rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .comp th,
+  .comp td {
+    text-align: left;
+    vertical-align: top;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .comp thead th,
+  .comp thead td {
+    border-top: 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .comp thead .comp-cerra {
+    color: var(--accent);
+  }
+
+  .comp tbody th {
+    width: 22%;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .comp tbody td {
+    width: 39%;
+    color: var(--ink-soft);
+  }
+
+  .comp tbody td.comp-cerra {
+    color: var(--ink);
+  }
+
+  .comp-nota {
+    margin: 1.25rem 0 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  /* En móvil cada fila se apila: concepto, Cerra Labs y outsourcing completo. */
+  @media (max-width: 639px) {
+    .comp,
+    .comp tbody,
+    .comp tr,
+    .comp th,
+    .comp td {
+      display: block;
+      width: auto;
+    }
+
+    .comp thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .comp tbody tr + tr {
+      border-top: 1px solid var(--line);
+    }
+
+    .comp tbody th {
+      width: auto;
+      border-top: 0;
+      padding: 1rem 1rem 0.35rem;
+      font-size: var(--step-1);
+    }
+
+    .comp tbody td {
+      width: auto;
+      border-top: 0;
+      padding: 0.35rem 1rem;
+    }
+
+    .comp tbody td:last-child {
+      padding-bottom: 1rem;
+    }
+
+    .comp tbody td::before {
+      content: attr(data-col);
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .comp tbody td.comp-cerra::before {
+      color: var(--accent);
+    }
   }
 
   .vcard {
